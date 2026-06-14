@@ -1,55 +1,61 @@
-# ⚙️ Motion Activated Light Control
+# Motion light
 
-This project automatically turns on a light when motion is detected using a PIR sensor.  
-Ideal for smart corridors, washrooms, or energy-saving automation setups.
+Light when someone moves, dark again half a minute after the last movement.
 
----
+**[Try it in your browser](https://nodenexus.github.io/Motion-Activated-Light-Control/)**
 
-## ⚙️ Components
-| Component | Quantity |
-|------------|-----------|
-| Arduino Uno | 1 |
-| PIR Sensor | 1 |
-| LED / Relay | 1 |
-| Jumper Wires | As required |
+[![Motion light, shown in its browser demo](https://nodenexus.github.io/Motion-Activated-Light-Control/preview.png)](https://nodenexus.github.io/Motion-Activated-Light-Control/)
 
----
+## What it does
 
-## 🧠 Working Principle
-- The PIR sensor detects infrared radiation emitted by moving bodies.  
-- Arduino reads the signal from the sensor.  
-- When motion is detected, Arduino turns on the LED or activates a relay.  
-- After motion stops, it automatically turns off the light.
+- Switches the light on for movement and holds it for 30 seconds after the last one.
+- Waits for the sensor to settle after power-on, which avoids false alarms.
+- Can stay off in daylight with an optional light sensor.
+- Never reacts to its own light.
 
----
+## Parts
 
-## 🔌 Circuit Connections
-| Arduino Pin | Connected To |
-|--------------|--------------|
-| D7 | PIR OUT |
-| D8 | LED / Relay IN |
-| 5V, GND | Power Supply |
+- Arduino Uno
+- PIR motion sensor (HC-SR501)
+- Relay board, or an LED with a 220 Ω resistor
+- Optional: light-dependent resistor and a 10 kΩ resistor
 
----
+## Wiring
 
-## 💻 Usage
-1. Upload the `motion_light.ino` code.  
-2. Open Serial Monitor to see “Motion detected!” messages.  
-3. Adjust PIR sensitivity and delay using onboard potentiometers.
+| Part | Pin | Board | Note |
+|---|---|---|---|
+| PIR sensor | OUT | D7 |  |
+| Relay or LED | IN | D8 | high means on |
+| Light sensor | divider | A0 | optional. LDR to 5 V, 10 kΩ to GND |
 
----
+Sensor and relay to 5 V and GND.
 
-## 🌟 Features
-- Simple & cost-effective automation  
-- No manual switch required  
-- Great for energy conservation  
+## Build it
 
----
+1. Open `motionlight.ino` in the Arduino IDE, choose the board **Arduino Uno** and upload.
+2. Turn the time screw on the PIR sensor to its shortest setting. The sketch does the timing.
 
-## 🔮 Future Improvements
-- Add LDR to prevent activation during daylight  
-- Integrate with IoT to monitor activity logs  
+It needs no extra libraries.
 
----
+## Settings
 
-**Developer — NodeNexus (Vaishnav Balpande)**
+At the top of `motionlight.ino`:
+
+| Setting | Default | What it does |
+|---|---|---|
+| `HOLD_MS` | 30000 | How long the light stays on after the last movement. |
+| `USE_LDR` | false | Set `true` once a light sensor is connected. |
+| `DARK_BELOW` | 400 | Below this reading it counts as dark. |
+
+## Tested
+
+The sketch compiles for the **Arduino Uno** (arduino:avr 1.8.8), and GitHub compiles it again on every push. The code was rewritten in December 2026 and has not run on a real board since. Check the wiring and try it without a load first.
+
+## Good to know
+
+- Relays that switch mains voltage need an enclosure, a fuse and someone who knows mains wiring.
+- A PIR sensor sees warm bodies that move. Someone sitting still can end up in the dark.
+
+## Licence
+
+[MIT](LICENSE)
