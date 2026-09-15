@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion light by Vaishnav Balpande</title>
+<meta name="description" content="Light when someone moves, dark again half a minute after the last movement.">
+<link rel="canonical" href="https://nodenexus.github.io/Motion-Activated-Light-Control/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Motion light by Vaishnav Balpande">
+<meta property="og:description" content="Light when someone moves, dark again half a minute after the last movement.">
+<meta property="og:url" content="https://nodenexus.github.io/Motion-Activated-Light-Control/">
+<meta property="og:image" content="https://nodenexus.github.io/Motion-Activated-Light-Control/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..600&amp;family=Google+Sans+Code:wght@400&amp;display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top wrap">
+<a class="me" href="https://projectsbyvaish.onrender.com"><img src="favicon.svg" alt="" width="34" height="34"><span>Vaishnav Balpande</span></a>
+<nav aria-label="Main"><a class="pill" href="../NodeNexus/">All projects</a><a class="pill dark" href="https://github.com/NodeNexus/Motion-Activated-Light-Control">GitHub</a></nav>
+</header>
+<main id="main">
+<div class="hero wrap"><h1>Motion light</h1><p class="lead">Light when someone moves, dark again half a minute after the last movement.</p><div class="actions"><a class="pill dark" href="https://github.com/NodeNexus/Motion-Activated-Light-Control">See the code</a><a class="pill" href="#build">Build it yourself</a></div></div>
+<section class="demo wrap" id="demo" aria-label="Demo">
+<div class="scene"><div id="stage"></div></div>
+<div class="world"><h2>Try it here</h2><p class="about">A simulation that follows the rules of the sketch. Change what the sensors see.</p><div id="controls"></div><div id="outputs"></div><footer><p class="about">Time runs 5 times faster here. Move the pointer through the room, or let someone walk through.</p><button class="pill" id="pause" type="button">Pause</button></footer></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>What it does</h2></div>
+<div><ul class="lines"><li>Switches the light on for movement and holds it for 30 seconds after the last one.</li><li>Waits for the sensor to settle after power-on, which avoids false alarms.</li><li>Can stay off in daylight with an optional light sensor.</li><li>Never reacts to its own light.</li></ul></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>Wiring</h2><div><h3>You need</h3><ul><li>Arduino Uno</li><li>PIR motion sensor (HC-SR501)</li><li>Relay board, or an LED with a 220 Ω resistor</li><li>Optional: light-dependent resistor and a 10 kΩ resistor</li></ul></div></div>
+<div><div class="panel"><table class="wiring"><thead><tr><th scope="col">Part</th><th scope="col">Pin</th><th aria-hidden="true"></th><th scope="col" class="edge">Arduino Uno</th></tr></thead><tbody><tr><th scope="rowgroup" class="partname" rowspan="1">PIR sensor</th><td class="pinname">OUT</td><td class="wire" aria-hidden="true" style="--wire:#c8553d"></td><td class="edge">D7</td></tr><tr class="group"><th scope="rowgroup" class="partname" rowspan="1">Relay or LED</th><td class="pinname">IN<small>high means on</small></td><td class="wire" aria-hidden="true" style="--wire:#d39a2c"></td><td class="edge">D8</td></tr><tr class="group"><th scope="rowgroup" class="partname" rowspan="1">Light sensor</th><td class="pinname">divider<small>optional. LDR to 5 V, 10 kΩ to GND</small></td><td class="wire" aria-hidden="true" style="--wire:#4f8a5b"></td><td class="edge">A0</td></tr></tbody></table></div><div class="text" style="margin-top:28px"><p>Sensor and relay to 5 V and GND.</p></div></div>
+</section>
+<section class="part wrap" id="build">
+<div class="side"><h2>Build it</h2><div><h3>Libraries</h3><ul><li>None, only the board package</li></ul></div></div>
+<div><ol class="steps"><li><div>Open <code>motionlight.ino</code> in the Arduino IDE, choose the board <strong>Arduino Uno</strong> and upload.</div></li><li><div>Turn the time screw on the PIR sensor to its shortest setting. The sketch does the timing.</div></li></ol></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>Settings</h2></div>
+<div><div class="panel"><table class="data" role="table"><thead><tr role="row"><th scope="col" role="columnheader">Setting</th><th scope="col" role="columnheader">Default</th><th scope="col" role="columnheader">What it does</th></tr></thead><tbody><tr role="row"><td role="cell"><code>HOLD_MS</code></td><td role="cell">30000</td><td role="cell">How long the light stays on after the last movement.</td></tr><tr role="row"><td role="cell"><code>USE_LDR</code></td><td role="cell">false</td><td role="cell">Set <code>true</code> once a light sensor is connected.</td></tr><tr role="row"><td role="cell"><code>DARK_BELOW</code></td><td role="cell">400</td><td role="cell">Below this reading it counts as dark.</td></tr></tbody></table></div></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>Good to know</h2></div>
+<div><ul class="lines"><li>Relays that switch mains voltage need an enclosure, a fuse and someone who knows mains wiring.</li><li>A PIR sensor sees warm bodies that move. Someone sitting still can end up in the dark.</li></ul></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>Tested</h2></div>
+<div><div class="text"><p>The sketch compiles for the <strong>Arduino Uno</strong> (arduino:avr 1.8.8), and GitHub compiles it again on every push. The code was rewritten in December 2026 and has not run on a real board since. Check the wiring and try it without a load first.</p></div></div>
+</section>
+</main>
+<footer class="end wrap">
+<a class="next" href="../ObstacleAvoidingRobot/"><span>Next project</span><b>Obstacle avoiding robot</b></a>
+<p class="base"><a href="https://projectsbyvaish.onrender.com">Portfolio</a><a href="../NodeNexus/">All projects</a><a href="https://github.com/NodeNexus">GitHub</a></p>
+</footer>
+<script>if (new URLSearchParams(location.search).has('shot')) document.documentElement.classList.add('shot');</script>
+<script type="module">import sim from './sims/motion.js'; import { run } from './kit.js'; run(sim);</script>
+</body>
+</html>
